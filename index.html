@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Button with Confirmation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- This is the item we want to delete -->
+  <div class="item" id="myItem">
+    <span>My Item</span>
+    <button id="deleteBtn">Delete</button>
+  </div>
+
+  <!-- This is the popup box (hidden by default using CSS) -->
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <h3>Are you sure?</h3>
+      <p>This item will be deleted.</p>
+
+      <button id="yesBtn">Yes, Delete</button>
+      <button id="noBtn">Cancel</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* The item box with text and delete button */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #16222a;
+  color: #e5e7eb;
+  padding: 18px 24px;
+  border-radius: 10px;
+  border: 1px solid #2c5364;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+
+  /* smooth animation when item disappears */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* This class is added by JavaScript when we delete the item */
+.item.hide {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* Simple delete button style */
+#deleteBtn {
+  background: #2a1518;
+  color: #f87171;
+  border: 1px solid #7f1d1d;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+#deleteBtn:hover {
+  background: #3b1a1e;
+}
+
+/* Dark background overlay behind the popup */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Hidden by default */
+  opacity: 0;
+  visibility: hidden;
+
+  /* Smooth fade in/out */
+  transition: opacity 0.3s ease;
+}
+
+/* This class is added by JavaScript to SHOW the popup */
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* The popup box in the center - "green pro" style */
+.popup {
+  background: #0d1f1a;
+  border: 1px solid #14532d;
+  padding: 30px 32px;
+  border-radius: 14px;
+  text-align: center;
+  width: 300px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+
+  /* Start slightly small and move up when animating in */
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+
+/* When overlay is shown, scale the popup to normal size */
+.overlay.show .popup {
+  transform: scale(1);
+}
+
+.popup h3 {
+  margin: 0 0 10px 0;
+  color: #4ade80;
+  font-size: 20px;
+}
+
+.popup p {
+  margin: 0 0 22px 0;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.popup button {
+  padding: 10px 20px;
+  margin: 0 5px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.popup button:active {
+  transform: scale(0.95);
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+}
+
+#yesBtn:hover {
+  box-shadow: 0 6px 16px rgba(34, 197, 94, 0.4);
+}
+
+#noBtn {
+  background: #1f2937;
+  color: #d1d5db;
+  border: 1px solid #374151;
+}
+
+#noBtn:hover {
+  background: #263041;
+}
